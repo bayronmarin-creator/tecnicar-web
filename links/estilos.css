@@ -1,0 +1,39 @@
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fuentes/inter-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fuentes/inter-600.woff2) format("woff2")}
+
+:root{--vino:#8C2E36;--niebla:#F2F2F2;--tinta:#262526}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 1rem/1.5 Inter,sans-serif;color:#fff;background:#3E1217;min-height:100vh}
+/* Degradado con los vinos de la marca; queda fijo al bajar */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#A84F5B,#8C2E36 42%,#3E1217)}
+a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+.pagina{position:relative;display:flex;flex-direction:column;max-width:620px;min-height:100vh;min-height:100svh;margin-inline:auto;padding:64px 24px max(24px,env(safe-area-inset-bottom));text-align:center}
+.logo{display:grid;place-items:center;width:104px;height:104px;margin:0 auto 16px;border-radius:50%;background:#fff;overflow:hidden}
+.logo img{width:92px;height:auto}
+h1{font:600 1.3rem/1.3 Inter,sans-serif;letter-spacing:-.01em}
+header p{margin-top:2px}
+main{display:grid;gap:14px;margin-top:28px}
+
+.boton{display:flex;align-items:center;justify-content:center;min-height:56px;padding:12px 20px;border:1.5px solid #fff;border-radius:28px;line-height:1.3;transition:background .15s,color .15s,transform .15s}
+.boton:active{transform:scale(.98)}
+
+.redondo{position:absolute;top:16px;display:grid;place-items:center;width:48px;height:48px;border:0;border-radius:50%;background:var(--niebla);color:var(--tinta);cursor:pointer}
+.volver{left:16px}
+.compartir{right:16px}
+.aviso{position:absolute;top:72px;right:16px;padding:6px 12px;border-radius:14px;background:var(--niebla);color:var(--tinta);font-size:.9rem}
+.aviso:empty{display:none}
+
+.sede+.sede{margin-top:18px}
+.sede h2{font:600 1.1rem/1.3 Inter,sans-serif}
+.sede address{max-width:20em;margin:2px auto 12px;font-style:normal;line-height:1.45;text-wrap:balance}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.par .boton{padding-inline:10px}
+
+nav{display:flex;justify-content:center;gap:4px;margin-top:auto;padding-top:28px}
+nav a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%}
+
+@media (hover:hover){.boton:hover{background:#fff;color:var(--vino)}}
+@media (prefers-reduced-motion:reduce){.boton{transition:none}.boton:active{transform:none}}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
