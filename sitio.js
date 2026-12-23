@@ -6,11 +6,23 @@ addEventListener('keydown',e=>{if(e.key==='Escape')poner(false)});
 const s=()=>h.classList.toggle('movida',scrollY>8);addEventListener('scroll',s,{passive:true});s();
 
 const f=document.getElementById('formulario');
+// Una flotilla tiene varios vehículos: ahí marca, modelo, año y placa son opcionales.
+if(f){
+  const tipo=document.getElementById('f-tipo'),ajustar=()=>{
+    const flotilla=tipo.selectedIndex===1;
+    ['marca','modelo','anio','placa'].forEach(id=>{document.getElementById('f-'+id).required=!flotilla});
+    f.querySelectorAll('.opc').forEach(x=>{x.hidden=!flotilla});
+  };
+  tipo.addEventListener('change',ajustar);ajustar();
+}
 if(f)f.addEventListener('submit',e=>{
   e.preventDefault();
   const v=id=>document.getElementById('f-'+id).value.trim();
   const lineas=['Hola, soy '+v('nombre')+'.','Teléfono: '+v('telefono')];
   if(v('correo'))lineas.push('Correo: '+v('correo'));
+  const carro=[v('marca'),v('modelo'),v('anio')].filter(Boolean).join(' ');
+  if(carro)lineas.push('Vehículo: '+carro);
+  if(v('placa'))lineas.push('Placa: '+v('placa').toUpperCase());
   lineas.push('Tipo de cliente: '+v('tipo'),'Servicio de interés: '+v('servicio'));
   if(v('mensaje'))lineas.push('Mensaje: '+v('mensaje'));
   window.open('https://wa.me/50684491446?text='+encodeURIComponent(lineas.join('\n')),'_blank','noopener');

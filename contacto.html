@@ -46,8 +46,12 @@
     <div><label for="f-telefono">Teléfono</label><input id="f-telefono" type="tel" autocomplete="tel" required></div>
     <div><label for="f-correo">Correo (opcional)</label><input id="f-correo" type="email" autocomplete="email"></div>
     <div><label for="f-tipo">Tipo de cliente</label><select id="f-tipo"><option>Particular</option><option>Empresa o flotilla</option></select></div>
+    <div><label for="f-marca">Marca del vehículo<span class="opc" hidden> (opcional)</span></label><input id="f-marca" autocomplete="off" maxlength="40" placeholder="Toyota" required></div>
+    <div><label for="f-modelo">Modelo<span class="opc" hidden> (opcional)</span></label><input id="f-modelo" autocomplete="off" maxlength="40" placeholder="RAV4" required></div>
+    <div><label for="f-anio">Año<span class="opc" hidden> (opcional)</span></label><input id="f-anio" inputmode="numeric" autocomplete="off" maxlength="4" pattern="(19|20)[0-9][0-9]" title="Escriba el año con cuatro números, por ejemplo 2018" placeholder="2018" required></div>
+    <div><label for="f-placa">Placa<span class="opc" hidden> (opcional)</span></label><input id="f-placa" autocomplete="off" autocapitalize="characters" maxlength="12" placeholder="ABC123" required></div>
     <div class="todo"><label for="f-servicio">Servicio de interés</label><select id="f-servicio"><option>Mantenimiento preventivo</option><option>Mantenimiento correctivo</option><option>Sistemas eléctricos y electrónicos</option><option>Transmisiones automáticas</option><option>Tratamientos químicos Blue Chen</option><option>Mecánica rápida y general</option><option>Otro o no estoy seguro</option></select></div>
-    <div class="todo"><label for="f-mensaje">Mensaje (opcional)</label><textarea id="f-mensaje" placeholder="Marca, modelo, año y qué le pasa al vehículo"></textarea></div>
+    <div class="todo"><label for="f-mensaje">Mensaje (opcional)</label><textarea id="f-mensaje" placeholder="Cuéntenos qué le pasa al vehículo"></textarea></div>
     <div class="todo"><button class="boton lleno" type="submit"><svg width="22" height="22"><use href="#wa"/></svg>Continuar en WhatsApp</button><small>Se abre WhatsApp con sus datos ya escritos. Usted los revisa y envía el mensaje.</small></div>
   </form>
   <div class="central oscuro">
