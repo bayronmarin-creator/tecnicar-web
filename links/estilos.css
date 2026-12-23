@@ -31,9 +31,6 @@ main{display:grid;gap:14px;margin-top:28px}
 .par{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .par .boton{padding-inline:10px}
 
-nav{display:flex;justify-content:center;gap:4px;margin-top:auto;padding-top:28px}
-nav a{display:grid;place-items:center;width:48px;height:48px;border-radius:50%}
-
 @media (hover:hover){.boton:hover{background:#fff;color:var(--vino)}}
 @media (prefers-reduced-motion:reduce){.boton{transition:none}.boton:active{transform:none}}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
