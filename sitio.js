@@ -15,3 +15,40 @@ if(f)f.addEventListener('submit',e=>{
   if(v('mensaje'))lineas.push('Mensaje: '+v('mensaje'));
   window.open('https://wa.me/50684491446?text='+encodeURIComponent(lineas.join('\n')),'_blank','noopener');
 });
+
+/* Opciones rápidas antes de abrir WhatsApp. Sin JavaScript, los enlaces abren el chat normal. */
+(()=>{
+  const WA='https://wa.me/50684491446';
+  const enlaces=[...document.querySelectorAll('a[href^="'+WA+'"]')].filter(a=>!a.closest('.central')&&(a.getAttribute('href')===WA||a.href.includes('flotillas')));
+  if(!enlaces.length||!window.HTMLDialogElement)return;
+  const op=(n,xs,marcado)=>xs.map(x=>`<label><input type="radio" name="${n}" value="${x}"${x===marcado?' checked':''}>${x}</label>`).join('');
+  const d=document.createElement('dialog');
+  d.className='rapido';d.setAttribute('aria-labelledby','rapido-titulo');
+  d.innerHTML=`<form novalidate>
+    <div class="rapido-tope"><h2 id="rapido-titulo">¿En qué le ayudamos?</h2><button type="button" class="cerrar" aria-label="Cerrar"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <fieldset aria-describedby="rapido-falta"><legend>Elija lo que necesita</legend><div class="opciones servicio-op">${op('necesita',['Mantenimiento','Falla o ruido','Caja automática','Eléctrico','Flotilla','Otro'])}</div><p class="falta" id="rapido-falta" role="alert"></p></fieldset>
+    <fieldset><legend>¿Qué sucursal le queda mejor?</legend><div class="opciones">${op('sucursal',['Alajuela','San José','Me da igual'],'Me da igual')}</div></fieldset>
+    <label class="rotulo" for="rapido-carro">Marca, modelo y año (opcional)</label><input type="text" id="rapido-carro" maxlength="80" autocomplete="off" placeholder="Por ejemplo: Toyota RAV4 2018">
+    <button class="boton lleno" type="submit"><svg width="22" height="22"><use href="#wa"/></svg>Continuar en WhatsApp</button>
+    <div class="rapido-otros"><a href="${WA}" target="_blank" rel="noopener">Escribir directo</a><a href="contacto.html#formulario">Llenar el formulario</a></div>
+  </form>`;
+  document.body.append(d);
+  const form=d.querySelector('form'),falta=d.querySelector('.falta');
+  enlaces.forEach(a=>a.addEventListener('click',e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+    e.preventDefault();form.reset();falta.textContent='';
+    if(a.href.includes('flotillas'))form.querySelector('[value=Flotilla]').checked=true;
+    d.showModal();
+  }));
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.cerrar,.rapido-otros a'))d.close()});
+  form.addEventListener('change',()=>{falta.textContent=''});
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const x=new FormData(form),n=x.get('necesita'),carro=document.getElementById('rapido-carro').value.trim();
+    if(!n){falta.textContent='Elija una opción para continuar.';form.querySelector('[name=necesita]').focus();return}
+    const l=['Hola, quiero cotizar.','Necesito: '+n,'Sucursal: '+(x.get('sucursal')==='Me da igual'?'cualquiera':x.get('sucursal'))];
+    if(carro)l.push('Vehículo: '+carro);
+    window.open(WA+'?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');
+    d.close();
+  });
+})();

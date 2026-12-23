@@ -252,3 +252,32 @@ details p{padding:0 48px 26px 0;color:var(--texto-2)}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .bloque.contacto,.bloque.preguntas,.bloque.cerca{padding-top:0}
+
+/* Opciones rápidas antes de WhatsApp */
+.rapido{margin:auto;width:min(560px,calc(100% - 32px));max-height:calc(100dvh - 32px);border:0;border-radius:24px;padding:36px;color:var(--tinta);background:#fff;overflow:auto;overscroll-behavior:contain}
+.rapido::backdrop{background:rgba(38,37,38,.62)}
+.rapido-tope{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.rapido h2{font-size:1.85rem}
+.rapido .cerrar{flex:none;width:48px;height:48px;border:0;border-radius:12px;background:var(--niebla);color:var(--tinta);cursor:pointer;display:grid;place-items:center}.rapido .cerrar:hover{background:var(--humo)}
+.rapido fieldset{border:0;margin-top:24px;min-width:0}
+.rapido legend,.rapido .rotulo{display:block;font-weight:600;margin-bottom:10px}
+.opciones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opciones label{position:relative;display:grid;place-items:center;min-height:52px;padding:8px;border:1.5px solid var(--gris);border-radius:10px;font-weight:500;line-height:1.25;text-align:center;cursor:pointer}
+.opciones label:hover{border-color:var(--vino)}
+.opciones input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.opciones label:has(:checked){background:var(--vino);border-color:var(--vino);color:#fff}
+.opciones label:has(:focus-visible){outline:3px solid var(--vino);outline-offset:2px}
+.rapido .rotulo{margin-top:24px}
+.rapido input[type=text]{width:100%;min-height:52px;padding:12px 14px;border:1.5px solid var(--gris);border-radius:10px;font:400 1rem var(--cuerpo);color:var(--tinta)}
+.rapido input::placeholder{color:var(--texto-2)}
+.rapido .falta{margin-top:10px;color:#C0392B;font-weight:500}
+.rapido button.lleno{width:100%;border:0;margin-top:26px;cursor:pointer}
+.rapido-otros{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px;margin-top:10px}
+.rapido-otros a{padding:12px 4px;color:var(--vino);font-weight:500;text-decoration:underline;text-underline-offset:4px}
+.central .alterno{display:inline-block;margin-top:14px;padding:10px 0;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+@media(max-width:640px){
+  .rapido{margin-bottom:0;width:100%;max-width:100%;max-height:92dvh;border-radius:24px 24px 0 0;padding:24px 20px 20px}
+  .rapido h2{font-size:1.55rem}.rapido fieldset,.rapido .rotulo{margin-top:18px}
+  .opciones.servicio-op{grid-template-columns:1fr 1fr}
+}
+button.boton{font-family:var(--cuerpo)}
