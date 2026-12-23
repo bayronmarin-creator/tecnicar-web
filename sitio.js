@@ -30,8 +30,8 @@ if(f)f.addEventListener('submit',e=>{
 
 /* Opciones rápidas antes de abrir WhatsApp. Sin JavaScript, los enlaces abren el chat normal. */
 (()=>{
-  const WA='https://wa.me/50684491446';
-  const enlaces=[...document.querySelectorAll('a[href^="'+WA+'"]')].filter(a=>!a.closest('.central')&&(a.getAttribute('href')===WA||a.href.includes('flotillas')));
+  const WA='https://wa.me/50684491446',FLOTILLAS='https://wa.me/50686423361';let destino=WA;
+  const enlaces=[...document.querySelectorAll('a[href^="'+WA+'"],a[href^="'+FLOTILLAS+'"]')].filter(a=>!a.closest('.central')&&(a.getAttribute('href')===WA||a.href.includes('flotillas')));
   if(!enlaces.length||!window.HTMLDialogElement)return;
   const op=(n,xs,marcado)=>xs.map(x=>`<label><input type="radio" name="${n}" value="${x}"${x===marcado?' checked':''}>${x}</label>`).join('');
   const d=document.createElement('dialog');
@@ -49,7 +49,9 @@ if(f)f.addEventListener('submit',e=>{
   enlaces.forEach(a=>a.addEventListener('click',e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey)return;
     e.preventDefault();form.reset();falta.textContent='';
-    if(a.href.includes('flotillas'))form.querySelector('[value=Flotilla]').checked=true;
+    const deFlotilla=a.href.includes('flotillas');
+    destino=deFlotilla?FLOTILLAS:WA;d.querySelector('.rapido-otros a').href=destino;
+    if(deFlotilla)form.querySelector('[value=Flotilla]').checked=true;
     d.showModal();
   }));
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.cerrar,.rapido-otros a'))d.close()});
@@ -60,7 +62,7 @@ if(f)f.addEventListener('submit',e=>{
     if(!n){falta.textContent='Elija una opción para continuar.';form.querySelector('[name=necesita]').focus();return}
     const l=['Hola, quiero cotizar.','Necesito: '+n,'Sucursal: '+(x.get('sucursal')==='Me da igual'?'cualquiera':x.get('sucursal'))];
     if(carro)l.push('Vehículo: '+carro);
-    window.open(WA+'?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');
+    window.open(destino+'?text='+encodeURIComponent(l.join('\n')),'_blank','noopener');
     d.close();
   });
 })();
